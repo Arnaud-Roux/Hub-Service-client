@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="fr" id="root-html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authentic Talent – Espace Service Client</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bleu-nuit: #082B52;
+  --fond-clair: #F3F3F3;
+  --blanc-casse: #FAFAFA;
+  --vert-amande: #C9D77A;
+  --saumon: #E7A383;
+  --saumon-hover: #d4906f;
+  --gris-bleute: #5D6778;
+  --blanc: #FFFFFF;
+  --ombre-legere: 0 2px 12px rgba(8, 43, 82, 0.07);
+  --ombre-hover: 0 8px 28px rgba(8, 43, 82, 0.12);
+  --radius-card: 18px;
+  --radius-btn: 50px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito Sans', 'Avenir Next', 'Montserrat', sans-serif;
+  background: var(--fond-clair);
+  color: var(--bleu-nuit);
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ========== HEADER ========== */
+.header {
+  background: var(--blanc);
+  border-bottom: 1px solid rgba(8, 43, 82, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.97);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo svg { height: 44px; width: auto; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gris-bleute);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a:hover { color: var(--bleu-nuit); }
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--saumon);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang-switch {
+  display: flex;
+  background: var(--fond-clair);
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+  border: 1px solid rgba(8, 43, 82, 0.08);
+}
+
+.lang-btn {
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--gris-bleute);
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.lang-btn.active {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+}
+
+.btn-contact-header {
+  background: var(--saumon);
+  color: var(--blanc);
+  padding: 10px 26px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-contact-header:hover {
+  background: var(--saumon-hover);
+  transform: translateY(-1px);
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--bleu-nuit);
+  margin: 5px 0;
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* ========== HERO ========== */
+.hero {
+  background: var(--blanc);
+  padding: 80px 0 90px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201,215,122,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content { flex: 1; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,215,122,0.18);
+  color: var(--bleu-nuit);
+  padding: 8px 20px;
+  border-radius: var(--radius-btn);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--bleu-nuit);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 .highlight { color: var(--saumon); }
+
+.hero p.hero-desc {
+  font-size: 1.12rem;
+  color: var(--gris-bleute);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 520px;
+  font-weight: 500;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--saumon);
+  color: var(--blanc);
+  padding: 14px 34px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: var(--saumon-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231,163,131,0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--bleu-nuit);
+  padding: 14px 34px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid var(--bleu-nuit);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+/* Hero visual - photo style like AT site */
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-image-container {
+  width: 480px;
+  height: 480px;
+  position: relative;
+}
+
+.hero-photo-frame {
+  width: 100%;
+  height: 100%;
+  background: var(--bleu-nuit);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Organic shapes overlaying the photo - AT style */
+.organic-shape {
+  position: absolute;
+  z-index: 2;
+}
+
+.organic-shape-1 {
+  top: 18%;
+  right: -12%;
+  width: 200px;
+  height: 50px;
+  border: 2px solid var(--saumon);
+  border-radius: 30px;
+  opacity: 0.6;
+}
+
+.organic-shape-2 {
+  top: 25%;
+  right: -5%;
+  width: 160px;
+  height: 42px;
+  background: var(--vert-amande);
+  border-radius: 24px;
+  opacity: 0.7;
+}
+
+.organic-shape-3 {
+  top: 10%;
+  right: 5%;
+  width: 180px;
+  height: 180px;
+  background: rgba(201,215,122,0.35);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.organic-shape-4 {
+  bottom: 8%;
+  right: 15%;
+  width: 130px;
+  height: 48px;
+  border: 2px solid rgba(140,200,200,0.5);
+  border-radius: 28px;
+}
+
+.hero-float-card {
+  position: absolute;
+  background: var(--blanc);
+  border-radius: 16px;
+  padding: 16px 22px;
+  box-shadow: var(--ombre-hover);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: floatCard 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+.hero-float-card.card-1 {
+  top: 20px;
+  right: -30px;
+  animation-delay: 0s;
+}
+
+.hero-float-card.card-2 {
+  bottom: 40px;
+  left: -20px;
+  animation-delay: 2s;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.float-icon.green { background: rgba(201,215,122,0.2); }
+.float-icon.peach { background: rgba(231,163,131,0.2); }
+
+.float-text strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+}
+
+.float-text span {
+  font-size: 0.78rem;
+  color: var(--gris-bleute);
+  font-weight: 500;
+}
+
+/* Hero photo placeholder illustration */
+.hero-illustration {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(160deg, #082B52 0%, #0d3a6b 40%, #11467a 100%);
+}
+
+.hero-illustration .illu-icon { font-size: 4rem; margin-bottom: 16px; }
+.hero-illustration p { font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
+
+/* ========== SECTION TITLES ========== */
+.section-title {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-title h2 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+
+.section-title p {
+  font-size: 1.05rem;
+  color: var(--gris-bleute);
+  font-weight: 500;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.title-accent {
+  width: 50px;
+  height: 4px;
+  background: var(--vert-amande);
+  border-radius: 4px;
+  margin: 0 auto 18px;
+}
+
+/* ========== HALO CONNECT BANNER ========== */
+.halo-banner {
+  background: var(--bleu-nuit);
+  position: relative;
+  overflow: hidden;
+}
+
+.halo-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 0;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.halo-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%; height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(201,215,122,0.08) 100%);
+}
+
+.halo-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.halo-banner-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: rgba(201,215,122,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.halo-banner-text h3 {
+  color: var(--blanc);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.halo-banner-text p {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.btn-halo-connect {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--vert-amande);
+  color: var(--bleu-nuit);
+  padding: 14px 32px;
+  border-radius: var(--radius-btn);
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn-halo-connect:hover {
+  background: #d8e48a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,215,122,0.35);
+}
+
+.halo-pulse {
+  width: 10px; height: 10px;
+  background: #4ade80;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+/* ========== DASHBOARD CARDS ========== */
+.dashboard { padding: 80px 0; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.card {
+  background: var(--blanc);
+  border-radius: var(--radius-card);
+  padding: 36px 30px;
+  box-shadow: var(--ombre-legere);
+  transition: var(--transition);
+  border: 1px solid rgba(8, 43, 82, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: var(--vert-amande);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-hover);
+}
+
+.card:hover::before { transform: scaleX(1); }
+
+.card-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 22px;
+}
+
+.card-icon.bg-green { background: rgba(201,215,122,0.2); }
+.card-icon.bg-peach { background: rgba(231,163,131,0.2); }
+.card-icon.bg-blue { background: rgba(8,43,82,0.08); }
+
+.card h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin-bottom: 12px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  background: var(--fond-clair);
+  color: var(--gris-bleute);
+  padding: 5px 14px;
+  border-radius: var(--radius-btn);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.card p {
+  color: var(--gris-bleute);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--saumon);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 18px;
+  transition: var(--transition);
+}
+
+.card-link:hover { gap: 10px; }
+
+.card-dual-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.card-dual-links .card-link {
+  margin-top: 0;
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  background: rgba(231,163,131,0.08);
+  font-size: 0.82rem;
+}
+
+.card-dual-links .card-link:hover {
+  background: rgba(231,163,131,0.18);
+}
+
+/* ========== RDV SECTION ========== */
+.rdv-section { padding: 80px 0; background: var(--blanc); }
+
+.rdv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.rdv-card {
+  background: var(--fond-clair);
+  border-radius: var(--radius-card);
+  padding: 36px 32px;
+  border: 1px solid rgba(8, 43, 82, 0.05);
+  transition: var(--transition);
+}
+
+.rdv-card:hover {
+  box-shadow: var(--ombre-legere);
+  transform: translateY(-3px);
+}
+
+.rdv-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin-bottom: 8px;
+}
+
+.rdv-card .rdv-desc {
+  color: var(--gris-bleute);
+  font-size: 0.92rem;
+  margin-bottom: 22px;
+  font-weight: 500;
+}
+
+.rdv-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.rdv-option {
+  background: var(--blanc);
+  border: 1px solid rgba(8, 43, 82, 0.1);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rdv-option .duration { color: var(--saumon); font-weight: 700; }
+
+.rdv-option .price {
+  color: var(--vert-amande);
+  font-weight: 700;
+  font-size: 0.78rem;
+  background: rgba(201,215,122,0.15);
+  padding: 2px 10px;
+  border-radius: var(--radius-btn);
+}
+
+.btn-reserver {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+  padding: 12px 30px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-reserver:hover {
+  background: #0a3666;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(8, 43, 82, 0.25);
+}
+
+/* ========== CLUB HOGAN ========== */
+.club-section { padding: 80px 0; }
+
+.events-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px;
+}
+
+.event-card {
+  background: var(--blanc);
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  box-shadow: var(--ombre-legere);
+  transition: var(--transition);
+  border: 1px solid rgba(8, 43, 82, 0.04);
+  position: relative;
+  flex: 0 1 calc(33.333% - 18px);
+  min-width: 280px;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-hover);
+}
+
+.event-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,215,122,0.15);
+  color: var(--bleu-nuit);
+  padding: 6px 16px;
+  border-radius: var(--radius-btn);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.event-card h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.event-day {
+  color: var(--gris-bleute);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.event-card .event-time {
+  color: var(--saumon);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.event-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--saumon);
+  color: var(--blanc);
+  padding: 4px 12px;
+  border-radius: var(--radius-btn);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.event-lang-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: var(--radius-btn);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.lang-en-badge { background: rgba(8, 43, 82, 0.08); color: var(--bleu-nuit); }
+.lang-fr-badge { background: rgba(201, 215, 122, 0.25); color: #4a5520; }
+
+.btn-inscrire {
+  background: rgba(201,215,122,0.2);
+  color: var(--bleu-nuit);
+  padding: 10px 24px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+
+.btn-inscrire:hover {
+  background: var(--vert-amande);
+  color: var(--bleu-nuit);
+}
+
+/* ========== REPLAYS ========== */
+.replays-section {
+  margin-top: 60px;
+  background: var(--blanc);
+  border-radius: var(--radius-card);
+  padding: 40px 36px;
+  box-shadow: var(--ombre-legere);
+  border: 1px solid rgba(8, 43, 82, 0.04);
+}
+
+.replays-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.replays-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: rgba(231, 163, 131, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--saumon);
+  flex-shrink: 0;
+}
+
+.replays-header h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin-bottom: 4px;
+}
+
+.replays-header p {
+  font-size: 0.92rem;
+  color: var(--gris-bleute);
+  font-weight: 500;
+}
+
+.replays-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.replay-card { position: relative; }
+
+.replay-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+
+.replay-label {
+  display: block;
+  background: var(--fond-clair);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 22px 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  height: 100%;
+}
+
+.replay-label:hover {
+  border-color: rgba(231, 163, 131, 0.3);
+  background: var(--blanc);
+}
+
+.replay-checkbox:checked + .replay-label {
+  border-color: var(--saumon);
+  background: rgba(231, 163, 131, 0.06);
+  box-shadow: 0 0 0 3px rgba(231, 163, 131, 0.12);
+}
+
+.replay-checkbox:checked + .replay-label::before {
+  content: '\2713';
+  position: absolute;
+  top: 12px; right: 14px;
+  width: 26px; height: 26px;
+  background: var(--saumon);
+  color: var(--blanc);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.replay-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.replay-date { font-size: 0.8rem; font-weight: 700; color: var(--saumon); }
+.replay-title { font-size: 0.95rem; font-weight: 700; color: var(--bleu-nuit); line-height: 1.35; }
+
+.replay-form {
+  border-top: 1px solid rgba(8, 43, 82, 0.06);
+  padding-top: 28px;
+  text-align: center;
+}
+
+.replay-form-fields {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.replay-input {
+  padding: 14px 22px;
+  border-radius: var(--radius-btn);
+  border: 2px solid rgba(8, 43, 82, 0.1);
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--bleu-nuit);
+  background: var(--fond-clair);
+  transition: var(--transition);
+  outline: none;
+  min-width: 260px;
+}
+
+.replay-input:focus {
+  border-color: var(--saumon);
+  box-shadow: 0 0 0 3px rgba(231, 163, 131, 0.1);
+  background: var(--blanc);
+}
+
+.replay-input::placeholder { color: var(--gris-bleute); font-weight: 500; }
+
+.replay-confirmation {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 24px;
+}
+
+/* ========== FORUM Q&A ========== */
+.forum-section { padding: 80px 0; background: var(--blanc); }
+
+.search-container {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 20px 28px 20px 56px;
+  border-radius: var(--radius-btn);
+  border: 2px solid rgba(8, 43, 82, 0.1);
+  font-size: 1.05rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--bleu-nuit);
+  background: var(--blanc);
+  transition: var(--transition);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--saumon);
+  box-shadow: 0 0 0 4px rgba(231,163,131,0.12);
+}
+
+.search-input::placeholder { color: var(--gris-bleute); font-weight: 500; }
+
+.search-icon {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--gris-bleute);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--fond-clair);
+  border-radius: 14px;
+  padding: 24px 26px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.faq-item:hover {
+  border-color: rgba(231,163,131,0.3);
+  background: var(--blanc);
+}
+
+.faq-item h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.faq-item p {
+  font-size: 0.85rem;
+  color: var(--gris-bleute);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Forum suggestions & smart search */
+.faq-suggestions {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.suggestions-label {
+  font-size: 0.85rem;
+  color: var(--gris-bleute);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.suggestions-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.suggestion-chip {
+  padding: 8px 18px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid rgba(8, 43, 82, 0.1);
+  background: var(--blanc);
+  color: var(--bleu-nuit);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.suggestion-chip:hover {
+  border-color: var(--saumon);
+  background: rgba(231,163,131,0.06);
+  color: var(--saumon);
+  transform: translateY(-1px);
+}
+
+.search-results {
+  max-width: 900px;
+  margin: 0 auto 40px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.results-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+}
+
+.results-clear {
+  padding: 6px 18px;
+  border-radius: var(--radius-btn);
+  border: 1.5px solid rgba(8, 43, 82, 0.12);
+  background: var(--blanc);
+  color: var(--gris-bleute);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.results-clear:hover { border-color: var(--saumon); color: var(--saumon); }
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.result-card {
+  background: var(--fond-clair);
+  border-radius: 14px;
+  padding: 20px 22px;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+
+.result-card:hover {
+  border-color: var(--saumon);
+  background: var(--blanc);
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-legere);
+}
+
+.result-card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+  margin-bottom: 4px;
+}
+
+.result-card-desc {
+  font-size: 0.8rem;
+  color: var(--gris-bleute);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.result-card-icon { margin-right: 8px; }
+
+.no-results {
+  text-align: center;
+  color: var(--gris-bleute);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 30px 0;
+}
+
+.faq-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--saumon);
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-top: 10px;
+  transition: var(--transition);
+}
+
+.faq-doc-link:hover { gap: 10px; }
+
+.ticket-banner {
+  max-width: 700px;
+  margin: 40px auto 0;
+  background: var(--bleu-nuit);
+  border-radius: var(--radius-card);
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--blanc);
+}
+
+.ticket-banner p { font-weight: 600; font-size: 1rem; }
+.ticket-banner p span { display: block; font-size: 0.88rem; color: rgba(255,255,255,0.7); font-weight: 500; margin-top: 4px; }
+
+.btn-ticket {
+  background: var(--saumon);
+  color: var(--blanc);
+  padding: 12px 28px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.btn-ticket:hover {
+  background: var(--saumon-hover);
+  transform: translateY(-1px);
+}
+
+/* ========== DOCUMENT LIBRARY ========== */
+.docs-section { padding: 80px 0; }
+
+.docs-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.doc-filter-btn {
+  padding: 10px 24px;
+  border-radius: var(--radius-btn);
+  border: 2px solid rgba(8, 43, 82, 0.12);
+  background: var(--blanc);
+  color: var(--bleu-nuit);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.doc-filter-btn:hover {
+  border-color: var(--saumon);
+  color: var(--saumon);
+}
+
+.doc-filter-btn.active {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+  border-color: var(--bleu-nuit);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.doc-card {
+  background: var(--blanc);
+  border-radius: 16px;
+  padding: 24px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--ombre-legere);
+  transition: var(--transition);
+  border: 1px solid rgba(8, 43, 82, 0.04);
+  cursor: pointer;
+  position: relative;
+}
+
+.doc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre-hover);
+  border-color: rgba(231, 163, 131, 0.2);
+}
+
+.doc-card-icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--fond-clair);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.doc-card-info { flex: 1; min-width: 0; }
+
+.doc-card-info h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--bleu-nuit);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-card-info p {
+  font-size: 0.8rem;
+  color: var(--gris-bleute);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.doc-card-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.doc-card-badge.fr { background: rgba(201,215,122,0.2); color: #5a6b1a; }
+.doc-card-badge.en { background: rgba(231,163,131,0.2); color: #a05a3a; }
+
+.doc-card-download {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--fond-clair);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--bleu-nuit);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.doc-card:hover .doc-card-download {
+  background: var(--saumon);
+  color: var(--blanc);
+}
+
+/* ========== EMAIL GATE MODAL ========== */
+.email-gate-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(8, 43, 82, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease;
+}
+
+.email-gate-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.email-gate-modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: var(--blanc);
+  border-radius: 24px;
+  padding: 48px 44px;
+  z-index: 9999;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(8, 43, 82, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.email-gate-modal.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.email-gate-icon {
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(201,215,122,0.2), rgba(231,163,131,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 24px;
+}
+
+.email-gate-modal h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--bleu-nuit);
+  margin-bottom: 10px;
+}
+
+.email-gate-modal p.gate-desc {
+  font-size: 0.92rem;
+  color: var(--gris-bleute);
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.email-gate-input {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: var(--radius-btn);
+  border: 2px solid rgba(8, 43, 82, 0.12);
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--bleu-nuit);
+  background: var(--fond-clair);
+  transition: var(--transition);
+  outline: none;
+  margin-bottom: 16px;
+}
+
+.email-gate-input:focus {
+  border-color: var(--saumon);
+  box-shadow: 0 0 0 3px rgba(231, 163, 131, 0.12);
+  background: var(--blanc);
+}
+
+.email-gate-input::placeholder { color: var(--gris-bleute); font-weight: 500; }
+
+.btn-gate-submit {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-btn);
+  background: var(--saumon);
+  color: var(--blanc);
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn-gate-submit:hover {
+  background: var(--saumon-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231,163,131,0.35);
+}
+
+.gate-error {
+  color: #e74c3c;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+.gate-privacy {
+  font-size: 0.75rem;
+  color: var(--gris-bleute);
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+.gate-privacy a { color: var(--saumon); text-decoration: underline; }
+
+.gate-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--fond-clair);
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  color: var(--gris-bleute);
+}
+
+.gate-close:hover { background: rgba(231,163,131,0.15); color: var(--saumon); }
+
+/* Locked state visual hint */
+.doc-card-lock {
+  position: absolute;
+  top: 12px; right: 12px;
+  font-size: 0.75rem;
+  background: rgba(8, 43, 82, 0.06);
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: var(--gris-bleute);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.doc-card-lock.unlocked {
+  background: rgba(201,215,122,0.2);
+  color: #5a6b1a;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+  padding: 60px 0 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.footer h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--vert-amande);
+}
+
+.footer p, .footer a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.footer a { display: block; margin-bottom: 10px; transition: var(--transition); }
+.footer a:hover { color: var(--saumon); }
+
+.footer-brand p { max-width: 300px; margin-bottom: 20px; }
+
+.footer-social { display: flex; gap: 12px; }
+
+.social-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.social-icon:hover {
+  background: var(--saumon);
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .cards-grid, .doc-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .hero-inner { flex-direction: column; text-align: center; }
+  .hero h1 { font-size: 2rem; }
+  .hero p.hero-desc { margin: 0 auto 30px; }
+  .hero-buttons { justify-content: center; }
+  .hero-visual { order: -1; }
+  .hero-image-container { width: 300px; height: 300px; }
+  .hero-float-card { display: none; }
+  .organic-shape { display: none; }
+  .cards-grid, .rdv-grid, .faq-grid, .doc-grid, .results-grid { grid-template-columns: 1fr; }
+  .events-grid .event-card { flex: 0 1 100%; }
+  .replays-grid { grid-template-columns: 1fr; }
+  .replay-form-fields { flex-direction: column; align-items: center; }
+  .replay-input { width: 100%; min-width: unset; }
+  .replays-header { flex-direction: column; text-align: center; }
+  .ticket-banner { flex-direction: column; text-align: center; gap: 20px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .section-title h2 { font-size: 1.7rem; }
+  .halo-banner-inner { flex-direction: column; text-align: center; }
+  .halo-banner-left { flex-direction: column; }
+  .btn-halo-connect { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 50px 0; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+  .header-actions .btn-contact-header { display: none; }
+}
+
+/* ========== ANIMATIONS ========== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <!-- Authentic Talent SVG Logo -->
+      <svg viewBox="0 0 220 50" xmlns="http://www.w3.org/2000/svg">
+        <rect width="220" height="50" rx="8" fill="#082B52"/>
+        <text x="12" y="22" font-family="'Nunito Sans', sans-serif" font-size="16" font-weight="300" fill="#FFFFFF" letter-spacing="0.5">Authentic</text>
+        <text x="12" y="40" font-family="'Nunito Sans', sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">talent</text>
+        <line x1="105" y1="14" x2="135" y2="14" stroke="#C9D77A" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="105" y1="24" x2="145" y2="24" stroke="#C9D77A" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="105" y1="34" x2="140" y2="34" stroke="#C9D77A" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Hogan Distributeur badge -->
+        <line x1="158" y1="10" x2="158" y2="42" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="168" y="22" font-family="'Nunito Sans', sans-serif" font-size="7" font-weight="800" fill="#E7A383" letter-spacing="0.8">DISTRIBUTEUR</text>
+        <text x="168" y="32" font-family="'Nunito Sans', sans-serif" font-size="7" font-weight="800" fill="#E7A383" letter-spacing="0.8">HOGAN AGREE</text>
+      </svg>
+    </a>
+
+    <nav class="nav-links">
+      <a href="https://identity.hoganassessments.com/?fromLogout=True" target="_blank" data-fr="Connexion Halo" data-en="Halo Login">Connexion Halo</a>
+      <a href="#dashboard" data-fr="Support client" data-en="Client Support">Support client</a>
+      <a href="#dashboard" data-fr="Tutoriels Halo" data-en="Halo Tutorials">Tutoriels Halo</a>
+      <a href="#club" data-fr="Club Hogan" data-en="Hogan Club">Club Hogan</a>
+      <a href="#forum" data-fr="Forum Q&A" data-en="Q&A Forum">Forum Q&A</a>
+      <a href="#documents" data-fr="Documents" data-en="Documents">Documents</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="switchLang('fr')">FR</button>
+        <button class="lang-btn" onclick="switchLang('en')">EN</button>
+      </div>
+      <button class="btn-contact-header" data-fr="Contact" data-en="Contact">Contact</button>
+    </div>
+
+    <button class="mobile-toggle" onclick="this.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">
+        <span>&#9733;</span>
+        <span data-fr="Espace certifie Hogan" data-en="Hogan Certified Space">Espace certifie Hogan</span>
+      </div>
+      <h1>
+        <span data-fr="Votre espace" data-en="Your">Votre espace</span><br>
+        <span class="highlight" data-fr="service client premium" data-en="premium client service">service client premium</span>
+      </h1>
+      <p class="hero-desc" data-fr="Tout votre support, vos ressources et votre communaute au meme endroit. Un accompagnement sur-mesure pour les professionnels certifies Hogan." data-en="All your support, resources and community in one place. Tailored guidance for Hogan certified professionals.">Tout votre support, vos ressources et votre communaute au meme endroit. Un accompagnement sur-mesure pour les professionnels certifies Hogan.</p>
+      <div class="hero-buttons">
+        <a href="https://hoganassessments.myabsorb.com/#/public-dashboard" target="_blank" class="btn-primary" data-fr="Acceder a mon espace &#8594;" data-en="Access my space &#8594;">Acceder a mon espace &#8594;</a>
+        <a href="#rdv" class="btn-outline" data-fr="Prendre rendez-vous" data-en="Book an appointment">Prendre rendez-vous</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up">
+      <div class="hero-image-container">
+        <div class="hero-photo-frame">
+          <!-- Photo placeholder styled like AT site -->
+          <div class="hero-illustration">
+            <span class="illu-icon">&#128188;</span>
+            <p data-fr="Excellence &<br>Accompagnement" data-en="Excellence &<br>Support">Excellence &<br>Accompagnement</p>
+          </div>
+          <!-- Organic decoration shapes like AT site -->
+          <div class="organic-shape organic-shape-3"></div>
+        </div>
+        <div class="organic-shape organic-shape-1"></div>
+        <div class="organic-shape organic-shape-2"></div>
+        <div class="organic-shape organic-shape-4"></div>
+
+        <div class="hero-float-card card-1">
+          <div class="float-icon green">&#10003;</div>
+          <div class="float-text">
+            <strong data-fr="Certifie Hogan" data-en="Hogan Certified">Certifie Hogan</strong>
+            <span data-fr="Acces complet" data-en="Full access">Acces complet</span>
+          </div>
+        </div>
+        <div class="hero-float-card card-2">
+          <div class="float-icon peach">&#9829;</div>
+          <div class="float-text">
+            <strong data-fr="Support premium" data-en="Premium support">Support premium</strong>
+            <span data-fr="Reponse < 24h" data-en="Response < 24h">Reponse < 24h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONNEXION HALO ===== -->
+<section class="halo-banner">
+  <div class="container halo-banner-inner fade-up">
+    <div class="halo-banner-left">
+      <div class="halo-banner-icon">&#128274;</div>
+      <div class="halo-banner-text">
+        <h3 data-fr="Connexion a la plateforme Halo" data-en="Connect to Halo Platform">Connexion a la plateforme Halo</h3>
+        <p data-fr="Accedez directement a votre espace Halo pour generer vos rapports et gerer vos evaluations." data-en="Access your Halo space directly to generate reports and manage your assessments.">Accedez directement a votre espace Halo pour generer vos rapports et gerer vos evaluations.</p>
+      </div>
+    </div>
+    <a href="https://identity.hoganassessments.com/?fromLogout=True" target="_blank" class="btn-halo-connect">
+      <span class="halo-pulse"></span>
+      <span data-fr="Se connecter a Halo" data-en="Log in to Halo">Se connecter a Halo</span>
+      <span>&#8594;</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section class="dashboard" id="dashboard">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="title-accent"></div>
+      <h2 data-fr="Votre tableau de bord" data-en="Your Dashboard">Votre tableau de bord</h2>
+      <p data-fr="Accedez a l'ensemble de vos ressources, outils et services en un clic." data-en="Access all your resources, tools and services in one click.">Accedez a l'ensemble de vos ressources, outils et services en un clic.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card fade-up">
+        <div class="card-icon bg-green">&#128218;</div>
+        <h3 data-fr="Tutoriels Halo" data-en="Halo Tutorials">Tutoriels Halo</h3>
+        <div class="card-tags">
+          <span class="tag" data-fr="Guides ecrits" data-en="Written guides">Guides ecrits</span>
+          <span class="tag" data-fr="Videos" data-en="Videos">Videos</span>
+          <span class="tag">FAQ</span>
+        </div>
+        <p data-fr="Maitrisez la plateforme Halo grace a nos guides pas-a-pas, tutoriels video et ressources documentaires." data-en="Master the Halo platform with our step-by-step guides, video tutorials and documentation.">Maitrisez la plateforme Halo grace a nos guides pas-a-pas, tutoriels video et ressources documentaires.</p>
+        <div class="card-dual-links">
+          <a href="docs/Guide%20Halo%20Lite%20%E2%80%94%20Authentic%20Talent.pdf" target="_blank" class="card-link">&#128196; Guide PDF</a>
+          <a href="https://www.youtube.com/watch?v=vn1O1mbO81M&list=PLE4pEtsosgGORu9ba7N3lRMgRvQhtVis3" target="_blank" class="card-link">&#9654; Videos</a>
+        </div>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon bg-peach">&#128100;</div>
+        <h3 data-fr="Mon compte" data-en="My Account">Mon compte</h3>
+        <div class="card-tags">
+          <span class="tag" data-fr="Certificat" data-en="Certificate">Certificat</span>
+          <span class="tag" data-fr="Historique" data-en="History">Historique</span>
+          <span class="tag" data-fr="Acces Halo" data-en="Halo Access">Acces Halo</span>
+        </div>
+        <p data-fr="Accedez directement a votre espace Halo pour generer vos rapports et gerer vos evaluations." data-en="Access your Halo space directly to generate your reports and manage your assessments.">Accedez directement a votre espace Halo pour generer vos rapports et gerer vos evaluations.</p>
+        <a href="https://identity.hoganassessments.com/?fromLogout=True" target="_blank" class="card-link" data-fr="Mon espace &#8594;" data-en="My space &#8594;">Mon espace &#8594;</a>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon bg-blue">&#128295;</div>
+        <h3 data-fr="Support technique" data-en="Technical Support">Support technique</h3>
+        <div class="card-tags">
+          <span class="tag">Bugs</span>
+          <span class="tag" data-fr="Acces" data-en="Access">Acces</span>
+          <span class="tag" data-fr="Assistance" data-en="Assistance">Assistance</span>
+        </div>
+        <p data-fr="Un probleme technique sur Halo ? Notre equipe vous accompagne pour resoudre bugs, acces et configurations." data-en="Technical issue on Halo? Our team helps you resolve bugs, access and configuration problems.">Un probleme technique sur Halo ? Notre equipe vous accompagne pour resoudre bugs, acces et configurations.</p>
+        <a href="https://outlook.office.com/bookwithme/user/b7a21bde044c4efaa41fc39787678d5d@authentictalent.fr/meetingtype/IqR65zTn10yyqnwzrlr7gw2?anonymous&ismsaljsauthenabled&ep=mlink" target="_blank" class="card-link" data-fr="Obtenir de l'aide &#8594;" data-en="Get help &#8594;">Obtenir de l'aide &#8594;</a>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon bg-peach">&#128172;</div>
+        <h3 data-fr="Support coach" data-en="Coach Support">Support coach</h3>
+        <div class="card-tags">
+          <span class="tag" data-fr="20 min gratuit" data-en="20 min free">20 min gratuit</span>
+          <span class="tag" data-fr="Session 1h" data-en="1h session">Session 1h</span>
+        </div>
+        <p data-fr="Beneficiez d'un accompagnement personnalise avec nos experts Hogan pour optimiser vos debriefs et pratiques." data-en="Get personalised guidance from our Hogan experts to optimise your debriefs and practices.">Beneficiez d'un accompagnement personnalise avec nos experts Hogan pour optimiser vos debriefs et pratiques.</p>
+        <a href="#rdv" class="card-link" data-fr="Reserver &#8594;" data-en="Book &#8594;">Reserver &#8594;</a>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon bg-green">&#127942;</div>
+        <h3 data-fr="Club Hogan" data-en="Hogan Club">Club Hogan</h3>
+        <div class="card-tags">
+          <span class="tag" data-fr="Webinaires" data-en="Webinars">Webinaires</span>
+          <span class="tag">Replay</span>
+          <span class="tag" data-fr="Communaute" data-en="Community">Communaute</span>
+        </div>
+        <p data-fr="Rejoignez la communaute des certifies Hogan. Webinaires, replays exclusifs et echanges entre pairs." data-en="Join the Hogan certified community. Webinars, exclusive replays and peer exchanges.">Rejoignez la communaute des certifies Hogan. Webinaires, replays exclusifs et echanges entre pairs.</p>
+        <a href="#club" class="card-link" data-fr="Rejoindre &#8594;" data-en="Join &#8594;">Rejoindre &#8594;</a>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon bg-blue">&#128161;</div>
+        <h3 data-fr="Forum Q&A" data-en="Q&A Forum">Forum Q&A</h3>
+        <div class="card-tags">
+          <span class="tag" data-fr="IA instantanee" data-en="Instant AI">IA instantanee</span>
+          <span class="tag" data-fr="Ticket < 24h" data-en="Ticket < 24h">Ticket < 24h</span>
+        </div>
+        <p data-fr="Posez vos questions et obtenez des reponses instantanees. Ticket support humain garanti sous 24 heures." data-en="Ask your questions and get instant answers. Human support ticket guaranteed within 24 hours.">Posez vos questions et obtenez des reponses instantanees. Ticket support humain garanti sous 24 heures.</p>
+        <a href="#forum" class="card-link" data-fr="Poser une question &#8594;" data-en="Ask a question &#8594;">Poser une question &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RENDEZ-VOUS ===== -->
+<section class="rdv-section" id="rdv">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="title-accent"></div>
+      <h2 data-fr="Prendre rendez-vous" data-en="Book an Appointment">Prendre rendez-vous</h2>
+      <p data-fr="Choisissez le type d'accompagnement qui vous convient et reservez votre creneau." data-en="Choose the type of support that suits you and book your slot.">Choisissez le type d'accompagnement qui vous convient et reservez votre creneau.</p>
+    </div>
+    <div class="rdv-grid">
+      <div class="rdv-card fade-up">
+        <h3 data-fr="&#128295; Support technique" data-en="&#128295; Technical Support">&#128295; Support technique</h3>
+        <p class="rdv-desc" data-fr="Assistance pour les problemes lies a la plateforme Halo, acces, bugs et configurations." data-en="Help with Halo platform issues, access, bugs and configurations.">Assistance pour les problemes lies a la plateforme Halo, acces, bugs et configurations.</p>
+        <div class="rdv-options">
+          <div class="rdv-option"><span class="duration">30 min</span><span data-fr="Session rapide" data-en="Quick session">Session rapide</span></div>
+          <div class="rdv-option"><span class="duration">1 h</span><span data-fr="Session approfondie" data-en="Deep session">Session approfondie</span></div>
+        </div>
+        <a href="https://outlook.office.com/bookwithme/user/b7a21bde044c4efaa41fc39787678d5d@authentictalent.fr/meetingtype/IqR65zTn10yyqnwzrlr7gw2?anonymous&ismsaljsauthenabled&ep=mlink" target="_blank" class="btn-reserver" data-fr="&#128197; Reserver un creneau" data-en="&#128197; Book a slot">&#128197; Reserver un creneau</a>
+      </div>
+      <div class="rdv-card fade-up">
+        <h3 data-fr="&#128172; Support coach" data-en="&#128172; Coach Support">&#128172; Support coach</h3>
+        <p class="rdv-desc" data-fr="Accompagnement personnalise par un expert Hogan pour vos debriefs et votre pratique professionnelle." data-en="Personalised support from a Hogan expert for your debriefs and professional practice.">Accompagnement personnalise par un expert Hogan pour vos debriefs et votre pratique professionnelle.</p>
+        <div class="rdv-options">
+          <div class="rdv-option"><span class="duration">20 min</span><span data-fr="Session decouverte" data-en="Discovery session">Session decouverte</span><span class="price" data-fr="Offert" data-en="Free">Offert</span></div>
+          <div class="rdv-option"><span class="duration">1 h</span><span data-fr="Session complete" data-en="Full session">Session complete</span></div>
+        </div>
+        <a href="https://outlook.office.com/bookwithme/user/af0df68e70f04d77b0dbdaf2ac2cb513@authentictalent.fr/meetingtype/5gLjHh_ntkC7xnc4pWo_yg2?anonymous&ismsaljsauthenabled&ep=mCardFromTile" target="_blank" class="btn-reserver" data-fr="&#128197; Reserver un creneau" data-en="&#128197; Book a slot">&#128197; Reserver un creneau</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLUB HOGAN ===== -->
+<section class="club-section" id="club">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="title-accent"></div>
+      <h2 data-fr="Club Hogan" data-en="Hogan Club">Club Hogan</h2>
+      <p data-fr="Webinaires exclusifs, replays et communaute de praticiens certifies. Selectionnez vos sessions et inscrivez-vous directement." data-en="Exclusive webinars, replays and certified practitioners community. Select your sessions and register directly.">Webinaires exclusifs, replays et communaute de praticiens certifies. Selectionnez vos sessions et inscrivez-vous directement.</p>
+    </div>
+
+    <div class="events-grid">
+      <div class="event-card fade-up">
+        <span class="event-badge" data-fr="Prochain" data-en="Next">Prochain</span>
+        <div class="event-date">&#128197; <span data-fr="27 mai 2026" data-en="May 27, 2026">27 mai 2026</span></div>
+        <h3>Hogan in Development</h3>
+        <div class="event-lang-badge lang-en-badge">EN</div>
+        <p class="event-day" data-fr="Mardi" data-en="Tuesday">Mardi</p>
+        <p class="event-time">17h00 - 18h00 (CET)</p>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Njo0P7U9EqSfb-89xnnPXPie-7ekOFJmuR9MXdz1kZUQjQ1R0tCRFdHTkpLS1hFVVQ1MlVUQ1oxSy4u" target="_blank" class="btn-inscrire" data-fr="S'inscrire" data-en="Register">S'inscrire</a>
+      </div>
+      <div class="event-card fade-up">
+        <div class="event-date">&#128197; <span data-fr="25 juin 2026" data-en="Jun 25, 2026">25 juin 2026</span></div>
+        <h3>Judgment Report</h3>
+        <div class="event-lang-badge lang-en-badge">EN</div>
+        <p class="event-day" data-fr="Mercredi" data-en="Wednesday">Mercredi</p>
+        <p class="event-time">11h30 - 12h30 (CET)</p>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Njo0P7U9EqSfb-89xnnPXPie-7ekOFJmuR9MXdz1kZUQjQ1R0tCRFdHTkpLS1hFVVQ1MlVUQ1oxSy4u" target="_blank" class="btn-inscrire" data-fr="S'inscrire" data-en="Register">S'inscrire</a>
+      </div>
+      <div class="event-card fade-up">
+        <div class="event-date">&#128197; <span data-fr="23 sept. 2026" data-en="Sep 23, 2026">23 sept. 2026</span></div>
+        <h3>Judgment Report</h3>
+        <div class="event-lang-badge lang-fr-badge">FR</div>
+        <p class="event-day" data-fr="Mercredi" data-en="Wednesday">Mercredi</p>
+        <p class="event-time">9h00 - 10h00 (CET)</p>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Njo0P7U9EqSfb-89xnnPXPie-7ekOFJmuR9MXdz1kZUQjQ1R0tCRFdHTkpLS1hFVVQ1MlVUQ1oxSy4u" target="_blank" class="btn-inscrire" data-fr="S'inscrire" data-en="Register">S'inscrire</a>
+      </div>
+      <div class="event-card fade-up">
+        <div class="event-date">&#128197; <span data-fr="4 nov. 2026" data-en="Nov 4, 2026">4 nov. 2026</span></div>
+        <h3>Hogan and AI</h3>
+        <div class="event-lang-badge lang-fr-badge">FR</div>
+        <p class="event-day" data-fr="Mercredi" data-en="Wednesday">Mercredi</p>
+        <p class="event-time">9h00 - 10h00 (CET)</p>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Njo0P7U9EqSfb-89xnnPXPie-7ekOFJmuR9MXdz1kZUQjQ1R0tCRFdHTkpLS1hFVVQ1MlVUQ1oxSy4u" target="_blank" class="btn-inscrire" data-fr="S'inscrire" data-en="Register">S'inscrire</a>
+      </div>
+      <div class="event-card fade-up">
+        <div class="event-date">&#128197; <span data-fr="4 nov. 2026" data-en="Nov 4, 2026">4 nov. 2026</span></div>
+        <h3>Hogan and AI</h3>
+        <div class="event-lang-badge lang-en-badge">EN</div>
+        <p class="event-day" data-fr="Mercredi" data-en="Wednesday">Mercredi</p>
+        <p class="event-time">17h00 - 18h00 (CET)</p>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Njo0P7U9EqSfb-89xnnPXPie-7ekOFJmuR9MXdz1kZUQjQ1R0tCRFdHTkpLS1hFVVQ1MlVUQ1oxSy4u" target="_blank" class="btn-inscrire" data-fr="S'inscrire" data-en="Register">S'inscrire</a>
+      </div>
+      <div class="event-card fade-up">
+        <div class="event-date">&#128197; <span data-fr="16 dec. 2026" data-en="Dec 16, 2026">16 dec. 2026</span></div>
+        <h3 data-fr="Identifier les hauts potentiels" data-en="Identifying High Potentials">Identifier les hauts potentiels</h3>
+        <div class="event-lang-badge lang-fr-badge">FR</div>
+        <p class="event-day" data-fr="Mercredi" data-en="Wednesday">Mercredi</p>
+        <p class="event-time">17h00 - 18h00 (CET)</p>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3Njo0P7U9EqSfb-89xnnPXPie-7ekOFJmuR9MXdz1kZUQjQ1R0tCRFdHTkpLS1hFVVQ1MlVUQ1oxSy4u" target="_blank" class="btn-inscrire" data-fr="S'inscrire" data-en="Register">S'inscrire</a>
+      </div>
+    </div>
+
+    <!-- Replays -->
+    <div class="replays-section fade-up">
+      <div class="replays-header">
+        <div class="replays-icon">&#9654;</div>
+        <div>
+          <h3 data-fr="Replays des sessions passees" data-en="Past Session Replays">Replays des sessions passees</h3>
+          <p data-fr="Vous avez manque une session ? Demandez l'acces aux enregistrements video." data-en="Missed a session? Request access to video recordings.">Vous avez manque une session ? Demandez l'acces aux enregistrements video.</p>
+        </div>
+      </div>
+      <div class="replays-grid">
+        <div class="replay-card">
+          <input type="checkbox" id="replay1" class="replay-checkbox" value="14/04/2026 - Hogan dans les contextes de developpement (FR)">
+          <label for="replay1" class="replay-label">
+            <div class="replay-info">
+              <span class="replay-date">14 avril 2026</span>
+              <span class="replay-title" data-fr="Hogan dans les contextes de developpement" data-en="Hogan in Development Contexts">Hogan dans les contextes de developpement</span>
+              <div class="event-lang-badge lang-fr-badge" style="display:inline-block;margin-top:6px;">FR</div>
+            </div>
+          </label>
+        </div>
+        <div class="replay-card">
+          <input type="checkbox" id="replay2" class="replay-checkbox" value="26/02/2026 - The Report Guide (EN)">
+          <label for="replay2" class="replay-label">
+            <div class="replay-info">
+              <span class="replay-date">26 fevrier 2026 &middot; 9h00</span>
+              <span class="replay-title">The Report Guide</span>
+              <div class="event-lang-badge lang-en-badge" style="display:inline-block;margin-top:6px;">EN</div>
+            </div>
+          </label>
+        </div>
+        <div class="replay-card">
+          <input type="checkbox" id="replay3" class="replay-checkbox" value="26/02/2026 - Guide des Rapports (FR)">
+          <label for="replay3" class="replay-label">
+            <div class="replay-info">
+              <span class="replay-date">26 fevrier 2026 &middot; 17h00</span>
+              <span class="replay-title" data-fr="Guide des Rapports" data-en="Report Guide">Guide des Rapports</span>
+              <div class="event-lang-badge lang-fr-badge" style="display:inline-block;margin-top:6px;">FR</div>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="replay-form fade-up">
+        <div class="replay-form-fields">
+          <input type="text" id="replayName" class="replay-input" placeholder="Votre nom complet" data-fr-placeholder="Votre nom complet" data-en-placeholder="Your full name">
+          <input type="email" id="replayEmail" class="replay-input" placeholder="Votre email" data-fr-placeholder="Votre email" data-en-placeholder="Your email">
+        </div>
+        <button class="btn-primary" id="replaySubmit" data-fr="Demander les replays selectionnes &#8594;" data-en="Request selected replays &#8594;">Demander les replays selectionnes &#8594;</button>
+        <p class="replay-confirmation" id="replayConfirmation"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORUM Q&A ===== -->
+<section class="forum-section" id="forum">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="title-accent"></div>
+      <h2 data-fr="Forum Q&A" data-en="Q&A Forum">Forum Q&A</h2>
+      <p data-fr="Posez votre question et decouvrez les documents et ressources associes." data-en="Ask your question and discover related documents and resources.">Posez votre question et decouvrez les documents et ressources associes.</p>
+    </div>
+    <div class="search-container fade-up">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Ex: comment generer un rapport, coaching, personnalite..." data-fr-placeholder="Ex: comment generer un rapport, coaching, personnalite..." data-en-placeholder="Ex: how to generate a report, coaching, personality...">
+    </div>
+
+    <!-- Suggestions rapides -->
+    <div class="faq-suggestions fade-up" id="faqSuggestions">
+      <p class="suggestions-label" data-fr="Questions frequentes :" data-en="Frequently asked:">Questions frequentes :</p>
+      <div class="suggestions-chips">
+        <button class="suggestion-chip" onclick="searchQuery('rapport')">&#128196; Rapports</button>
+        <button class="suggestion-chip" onclick="searchQuery('coaching')">&#128172; Coaching</button>
+        <button class="suggestion-chip" onclick="searchQuery('personnalite HPI')">&#129504; Personnalite</button>
+        <button class="suggestion-chip" onclick="searchQuery('leadership')">&#127942; Leadership</button>
+        <button class="suggestion-chip" onclick="searchQuery('halo plateforme')">&#128187; Plateforme Halo</button>
+        <button class="suggestion-chip" onclick="searchQuery('valeurs motivation')">&#127775; Valeurs</button>
+        <button class="suggestion-chip" onclick="searchQuery('equipe team')">&#128101; Equipe</button>
+        <button class="suggestion-chip" onclick="searchQuery('jugement decision')">&#9878; Jugement</button>
+      </div>
+    </div>
+
+    <!-- Resultats de recherche dynamiques -->
+    <div class="search-results fade-up" id="searchResults" style="display:none;">
+      <div class="results-header">
+        <h3 id="resultsTitle" data-fr="Resultats" data-en="Results">Resultats</h3>
+        <button class="results-clear" onclick="clearSearch()" data-fr="Effacer" data-en="Clear">Effacer</button>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+      <p class="no-results" id="noResults" style="display:none;" data-fr="Aucun document trouve. Essayez d'autres mots-cles ou contactez notre equipe." data-en="No documents found. Try other keywords or contact our team.">Aucun document trouve. Essayez d'autres mots-cles ou contactez notre equipe.</p>
+    </div>
+
+    <!-- FAQ statiques -->
+    <div class="faq-grid fade-up" id="faqGrid">
+      <div class="faq-item" data-keywords="halo connexion acces plateforme login compte">
+        <h4>&#128214; <span data-fr="Comment acceder a Halo ?" data-en="How to access Halo?">Comment acceder a Halo ?</span></h4>
+        <p data-fr="Connectez-vous sur identity.hoganassessments.com avec vos identifiants. Consultez notre Guide Halo Lite pour une prise en main complete." data-en="Log in at identity.hoganassessments.com with your credentials. Check our Halo Lite Guide for a complete walkthrough.">Connectez-vous sur identity.hoganassessments.com avec vos identifiants. Consultez notre Guide Halo Lite pour une prise en main complete.</p>
+        <a href="docs/Guide%20Halo%20Lite%20%E2%80%94%20Authentic%20Talent.pdf" target="_blank" class="faq-doc-link">&#128196; Guide Halo Lite</a>
+      </div>
+      <div class="faq-item" data-keywords="certificat formation hogan certification compte absorb">
+        <h4>&#127891; <span data-fr="Ou trouver mon certificat ?" data-en="Where to find my certificate?">Ou trouver mon certificat ?</span></h4>
+        <p data-fr="Votre certificat Hogan est accessible via votre espace personnel sur la plateforme Halo, rubrique Mon compte." data-en="Your Hogan certificate is accessible via your personal space on the Halo platform, My Account section.">Votre certificat Hogan est accessible via votre espace personnel sur la plateforme Halo, rubrique Mon compte.</p>
+        <a href="https://identity.hoganassessments.com/?fromLogout=True" target="_blank" class="faq-doc-link">&#128279; Acceder a Halo</a>
+      </div>
+      <div class="faq-item" data-keywords="rapport generer telecharger halo guide creer rapport summary coaching career">
+        <h4>&#128260; <span data-fr="Comment generer un rapport ?" data-en="How to generate a report?">Comment generer un rapport ?</span></h4>
+        <p data-fr="Suivez notre guide pas-a-pas pour generer et telecharger vos rapports Hogan depuis Halo. Le Guide des Rapports detaille chaque type disponible." data-en="Follow our step-by-step guide to generate and download your Hogan reports from Halo. The Report Guide details each available type.">Suivez notre guide pas-a-pas pour generer et telecharger vos rapports Hogan depuis Halo. Le Guide des Rapports detaille chaque type disponible.</p>
+        <a href="docs/Guide%20Halo%20Lite%20%E2%80%94%20Authentic%20Talent.pdf" target="_blank" class="faq-doc-link">&#128196; Guide Halo Lite</a>
+      </div>
+      <div class="faq-item" data-keywords="club hogan webinaire replay inscription session communaute">
+        <h4>&#128101; <span data-fr="Rejoindre le Club Hogan" data-en="Join Hogan Club">Rejoindre le Club Hogan</span></h4>
+        <p data-fr="Inscrivez-vous aux webinaires via le formulaire d'inscription. Les replays des sessions passees sont disponibles sur demande." data-en="Register for webinars via the registration form. Past session replays are available on request.">Inscrivez-vous aux webinaires via le formulaire d'inscription. Les replays des sessions passees sont disponibles sur demande.</p>
+        <a href="#club" class="faq-doc-link">&#128197; Voir les sessions</a>
+      </div>
+      <div class="faq-item" data-keywords="personnalite hpi inventaire bright side comportement trait">
+        <h4>&#129504; <span data-fr="Qu'est-ce que le HPI ?" data-en="What is the HPI?">Qu'est-ce que le HPI ?</span></h4>
+        <p data-fr="Le Hogan Personality Inventory (HPI) mesure la personnalite du cote positif : les traits visibles au quotidien et les forces professionnelles." data-en="The Hogan Personality Inventory (HPI) measures the bright side of personality: daily visible traits and professional strengths.">Le Hogan Personality Inventory (HPI) mesure la personnalite du cote positif : les traits visibles au quotidien et les forces professionnelles.</p>
+        <a href="docs/Insight_HPI-French.pdf" target="_blank" class="faq-doc-link">&#128196; Voir le rapport Insight HPI</a>
+      </div>
+      <div class="faq-item" data-keywords="deraillement hds risque stress dark side pression">
+        <h4>&#9888; <span data-fr="Qu'est-ce que le HDS ?" data-en="What is the HDS?">Qu'est-ce que le HDS ?</span></h4>
+        <p data-fr="Le Hogan Development Survey (HDS) identifie les comportements a risque sous pression, le cote sombre de la personnalite qui peut freiner la performance." data-en="The Hogan Development Survey (HDS) identifies risky behaviours under pressure, the dark side of personality that can hinder performance.">Le Hogan Development Survey (HDS) identifie les comportements a risque sous pression, le cote sombre de la personnalite qui peut freiner la performance.</p>
+        <a href="docs/Insight_HDS-French.pdf" target="_blank" class="faq-doc-link">&#128196; Voir le rapport Insight HDS</a>
+      </div>
+      <div class="faq-item" data-keywords="valeurs motivation mvpi culture moteur interet">
+        <h4>&#127775; <span data-fr="Qu'est-ce que le MVPI ?" data-en="What is the MVPI?">Qu'est-ce que le MVPI ?</span></h4>
+        <p data-fr="Le Motives, Values, Preferences Inventory (MVPI) revele ce qui motive une personne en profondeur : ses valeurs, interets et la culture de travail ideale." data-en="The Motives, Values, Preferences Inventory (MVPI) reveals what deeply motivates a person: their values, interests and ideal work culture.">Le Motives, Values, Preferences Inventory (MVPI) revele ce qui motive une personne en profondeur : ses valeurs, interets et la culture de travail ideale.</p>
+        <a href="docs/Insight_MVPI-French.pdf" target="_blank" class="faq-doc-link">&#128196; Voir le rapport Insight MVPI</a>
+      </div>
+      <div class="faq-item" data-keywords="coaching developpement plan action accompagnement debrief feedback">
+        <h4>&#128172; <span data-fr="Comment utiliser le rapport Coaching ?" data-en="How to use the Coaching report?">Comment utiliser le rapport Coaching ?</span></h4>
+        <p data-fr="Le rapport Coaching est concu pour accompagner le developpement personnel. Il combine les trois inventaires pour creer un plan d'action concret." data-en="The Coaching report is designed for personal development. It combines three inventories to create a concrete action plan.">Le rapport Coaching est concu pour accompagner le developpement personnel. Il combine les trois inventaires pour creer un plan d'action concret.</p>
+        <a href="docs/Coaching-French.pdf" target="_blank" class="faq-doc-link">&#128196; Voir le rapport Coaching</a>
+      </div>
+      <div class="faq-item" data-keywords="leadership potentiel leader focus challenge haut potentiel talent">
+        <h4>&#127942; <span data-fr="Rapports de leadership" data-en="Leadership reports">Rapports de leadership</span></h4>
+        <p data-fr="Plusieurs rapports analysent le leadership : Potential, High Potential, Leader Focus, Challenge et Career. Chacun repond a un besoin specifique d'evaluation." data-en="Several reports analyse leadership: Potential, High Potential, Leader Focus, Challenge and Career. Each addresses a specific assessment need.">Plusieurs rapports analysent le leadership : Potential, High Potential, Leader Focus, Challenge et Career. Chacun repond a un besoin specifique d'evaluation.</p>
+        <a href="#documents" class="faq-doc-link">&#128196; Voir la bibliotheque Leadership</a>
+      </div>
+      <div class="faq-item" data-keywords="equipe team rapport collectif dynamique groupe">
+        <h4>&#128101; <span data-fr="Rapport d'equipe" data-en="Team report">Rapport d'equipe</span></h4>
+        <p data-fr="Le Team Report Hogan offre une vision collective de la dynamique d'equipe en combinant les profils individuels pour identifier forces et zones de vigilance." data-en="The Hogan Team Report provides a collective view of team dynamics by combining individual profiles to identify strengths and watch areas.">Le Team Report Hogan offre une vision collective de la dynamique d'equipe en combinant les profils individuels pour identifier forces et zones de vigilance.</p>
+        <a href="docs/French%20Team%20Report%20Sample.pdf" target="_blank" class="faq-doc-link">&#128196; Voir le Team Report</a>
+      </div>
+    </div>
+
+    <div class="ticket-banner fade-up">
+      <p>
+        <span data-fr="Vous n'avez pas trouve votre reponse ?" data-en="Didn't find your answer?">Vous n'avez pas trouve votre reponse ?</span>
+        <span data-fr="Ticket support humain garanti sous 24 heures." data-en="Human support ticket guaranteed within 24 hours.">Ticket support humain garanti sous 24 heures.</span>
+      </p>
+      <button class="btn-ticket" data-fr="Creer un ticket &#8594;" data-en="Create a ticket &#8594;">Creer un ticket &#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BIBLIOTHEQUE DE DOCUMENTS ===== -->
+<section class="docs-section" id="documents">
+  <div class="container">
+    <div class="section-title fade-up">
+      <div class="title-accent"></div>
+      <h2 data-fr="Bibliotheque de documents" data-en="Document Library">Bibliotheque de documents</h2>
+      <p data-fr="Consultez et telechargez les exemples de rapports Hogan et guides de reference." data-en="Browse and download Hogan report samples and reference guides.">Consultez et telechargez les exemples de rapports Hogan et guides de reference.</p>
+    </div>
+
+    <div class="docs-filters fade-up">
+      <button class="doc-filter-btn active" onclick="filterDocs('all')" data-fr="Tout" data-en="All">Tout</button>
+      <button class="doc-filter-btn" onclick="filterDocs('leadership')" data-fr="Leadership Series" data-en="Leadership Series">Leadership Series</button>
+      <button class="doc-filter-btn" onclick="filterDocs('insight')" data-fr="Insight" data-en="Insight">Insight</button>
+      <button class="doc-filter-btn" onclick="filterDocs('specialises')" data-fr="Specialises" data-en="Specialized">Specialises</button>
+      <button class="doc-filter-btn" onclick="filterDocs('guides')" data-fr="Guides" data-en="Guides">Guides</button>
+    </div>
+
+    <div class="doc-grid fade-up">
+
+      <!-- Leadership Series -->
+      <div class="doc-card" data-category="leadership" onclick="handleDocClick('docs/Summary-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Summary</h4>
+          <p data-fr="Synthese des trois inventaires Hogan" data-en="Summary of three Hogan inventories">Synthese des trois inventaires Hogan</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="leadership" onclick="handleDocClick('docs/Coaching-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Coaching</h4>
+          <p data-fr="Plan de developpement et conscience de soi" data-en="Development plan and self-awareness">Plan de developpement et conscience de soi</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="leadership" onclick="handleDocClick('docs/Career-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Career</h4>
+          <p data-fr="Orientation et developpement de carriere" data-en="Career guidance and development">Orientation et developpement de carriere</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="leadership" onclick="handleDocClick('docs/Challenge-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Challenge</h4>
+          <p data-fr="Identification des defis de leadership" data-en="Identifying leadership challenges">Identification des defis de leadership</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="leadership" onclick="handleDocClick('docs/Potential-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Potential</h4>
+          <p data-fr="Evaluation du potentiel de leadership" data-en="Leadership potential assessment">Evaluation du potentiel de leadership</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="leadership" onclick="handleDocClick('docs/High%20Potential-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>High Potential</h4>
+          <p data-fr="Identification des hauts potentiels" data-en="High potential identification">Identification des hauts potentiels</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="leadership" onclick="handleDocClick('docs/Leader_Focus-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Leader Focus</h4>
+          <p data-fr="Rapport de leadership approfondi" data-en="In-depth leadership report">Rapport de leadership approfondi</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <!-- Insight -->
+      <div class="doc-card" data-category="insight" onclick="handleDocClick('docs/Insight_HPI-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Insight HPI</h4>
+          <p data-fr="Inventaire de personnalite Hogan" data-en="Hogan Personality Inventory">Inventaire de personnalite Hogan</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="insight" onclick="handleDocClick('docs/Insight_HDS-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Insight HDS</h4>
+          <p data-fr="Inventaire des risques de deraillement" data-en="Hogan Development Survey">Inventaire des risques de deraillement</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="insight" onclick="handleDocClick('docs/Insight_MVPI-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Insight MVPI</h4>
+          <p data-fr="Inventaire des valeurs et motivations" data-en="Motives, Values, Preferences Inventory">Inventaire des valeurs et motivations</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <!-- Specialises -->
+      <div class="doc-card" data-category="specialises" onclick="handleDocClick('docs/Judgment-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Judgment</h4>
+          <p data-fr="Evaluation du jugement et prise de decision" data-en="Judgment and decision making assessment">Evaluation du jugement et prise de decision</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="specialises" onclick="handleDocClick('docs/EQ-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>EQ</h4>
+          <p data-fr="Intelligence emotionnelle" data-en="Emotional Intelligence">Intelligence emotionnelle</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="specialises" onclick="handleDocClick('docs/Values-French.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Values</h4>
+          <p data-fr="Rapport approfondi des valeurs" data-en="In-depth values report">Rapport approfondi des valeurs</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="specialises" onclick="handleDocClick('docs/HBRI-English_US.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>HBRI</h4>
+          <p data-fr="Hogan Business Reasoning Inventory" data-en="Hogan Business Reasoning Inventory">Hogan Business Reasoning Inventory</p>
+          <span class="doc-card-badge en">EN</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <!-- Guides -->
+      <div class="doc-card" data-category="guides" onclick="handleDocClick('docs/French%20Team%20Report%20Sample.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Team Report</h4>
+          <p data-fr="Rapport d'equipe Hogan" data-en="Hogan Team Report">Rapport d'equipe Hogan</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="guides" onclick="handleDocClick('docs/Rapport%20360-FR.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Rapport 360</h4>
+          <p data-fr="Evaluation 360 degres" data-en="360-degree assessment">Evaluation 360 degres</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="guides" onclick="handleDocClick('docs/Hogan_Brochure_Configure_A4_20210408.pdf')">
+        <div class="doc-card-icon">&#128196;</div>
+        <div class="doc-card-info">
+          <h4>Configure</h4>
+          <p data-fr="Brochure de configuration Hogan" data-en="Hogan configuration brochure">Brochure de configuration Hogan</p>
+          <span class="doc-card-badge fr">FR</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+      <div class="doc-card" data-category="guides" onclick="handleDocClick('docs/ATC%20-%20Hogan%20Report%20Guide%20-%202026.pptx')">
+        <div class="doc-card-icon">&#128202;</div>
+        <div class="doc-card-info">
+          <h4>Report Guide 2026</h4>
+          <p data-fr="Guide complet des rapports Hogan" data-en="Complete Hogan reports guide">Guide complet des rapports Hogan</p>
+          <span class="doc-card-badge fr">PPTX</span>
+        </div>
+        <div class="doc-card-download">&#8595;</div>
+        <span class="doc-card-lock" data-fr="&#128274; Email requis" data-en="&#128274; Email required">&#128274; Email requis</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== EMAIL GATE MODAL ===== -->
+<div class="email-gate-overlay" id="emailGateOverlay" onclick="closeEmailGate()"></div>
+<div class="email-gate-modal" id="emailGateModal">
+  <button class="gate-close" onclick="closeEmailGate()">&#10005;</button>
+  <div class="email-gate-icon">&#128274;</div>
+  <h3 data-fr="Accedez a nos documents" data-en="Access our documents">Accedez a nos documents</h3>
+  <p class="gate-desc" data-fr="Renseignez votre adresse email pour consulter et telecharger l'ensemble de notre bibliotheque de rapports Hogan. Un seul acces par session." data-en="Enter your email address to browse and download our full Hogan report library. One access per session.">Renseignez votre adresse email pour consulter et telecharger l'ensemble de notre bibliotheque de rapports Hogan. Un seul acces par session.</p>
+  <input type="email" class="email-gate-input" id="gateEmailInput" placeholder="votre@email.com" data-fr-placeholder="votre@email.com" data-en-placeholder="your@email.com">
+  <button class="btn-gate-submit" id="gateSubmitBtn" onclick="submitEmailGate()" data-fr="Acceder aux documents" data-en="Access documents">Acceder aux documents</button>
+  <p class="gate-error" id="gateError"></p>
+  <p class="gate-privacy" data-fr="Votre email est collecte uniquement pour le suivi de notre service client. Aucun spam." data-en="Your email is collected only for client service tracking. No spam.">Votre email est collecte uniquement pour le suivi de notre service client. Aucun spam.</p>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="margin-bottom: 16px;">
+          <svg viewBox="0 0 180 44" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:auto;">
+            <text x="0" y="18" font-family="'Nunito Sans', sans-serif" font-size="15" font-weight="300" fill="#FFFFFF" letter-spacing="0.5">Authentic</text>
+            <text x="0" y="36" font-family="'Nunito Sans', sans-serif" font-size="15" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">talent</text>
+            <line x1="88" y1="10" x2="115" y2="10" stroke="#C9D77A" stroke-width="3" stroke-linecap="round"/>
+            <line x1="88" y1="20" x2="125" y2="20" stroke="#C9D77A" stroke-width="3" stroke-linecap="round"/>
+            <line x1="88" y1="30" x2="120" y2="30" stroke="#C9D77A" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p data-fr="Votre partenaire de confiance pour la certification et l'accompagnement Hogan. Excellence, proximite et expertise au service de votre developpement." data-en="Your trusted partner for Hogan certification and support. Excellence, proximity and expertise serving your development.">Votre partenaire de confiance pour la certification et l'accompagnement Hogan. Excellence, proximite et expertise au service de votre developpement.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon">in</a>
+          <a href="#" class="social-icon">&#9993;</a>
+          <a href="#" class="social-icon">&#127760;</a>
+        </div>
+      </div>
+      <div>
+        <h4 data-fr="Services" data-en="Services">Services</h4>
+        <a href="https://outlook.office.com/bookwithme/user/b7a21bde044c4efaa41fc39787678d5d@authentictalent.fr/meetingtype/IqR65zTn10yyqnwzrlr7gw2?anonymous&ismsaljsauthenabled&ep=mlink" target="_blank" data-fr="Support technique" data-en="Technical Support">Support technique</a>
+        <a href="https://outlook.office.com/bookwithme/user/af0df68e70f04d77b0dbdaf2ac2cb513@authentictalent.fr/meetingtype/5gLjHh_ntkC7xnc4pWo_yg2?anonymous&ismsaljsauthenabled&ep=mCardFromTile" target="_blank" data-fr="Support coach" data-en="Coach Support">Support coach</a>
+        <a href="#club" data-fr="Club Hogan" data-en="Hogan Club">Club Hogan</a>
+        <a href="https://www.youtube.com/watch?v=vn1O1mbO81M&list=PLE4pEtsosgGORu9ba7N3lRMgRvQhtVis3" target="_blank" data-fr="Tutoriels Halo" data-en="Halo Tutorials">Tutoriels Halo</a>
+      </div>
+      <div>
+        <h4 data-fr="Ressources" data-en="Resources">Ressources</h4>
+        <a href="#documents" data-fr="Bibliotheque" data-en="Library">Bibliotheque</a>
+        <a href="#forum" data-fr="Forum Q&A" data-en="Q&A Forum">Forum Q&A</a>
+        <a href="#club" data-fr="Webinaires" data-en="Webinars">Webinaires</a>
+        <a href="#club" data-fr="Replays" data-en="Replays">Replays</a>
+      </div>
+      <div>
+        <h4 data-fr="Contact" data-en="Contact">Contact</h4>
+        <a href="mailto:contact@authentictalent.fr">contact@authentictalent.fr</a>
+        <a href="#rdv" data-fr="Prendre rendez-vous" data-en="Book appointment">Prendre rendez-vous</a>
+        <a href="#" data-fr="Mentions legales" data-en="Legal notices">Mentions legales</a>
+        <a href="#" data-fr="Politique de confidentialite" data-en="Privacy policy">Politique de confidentialite</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Authentic Talent. <span data-fr="Tous droits reserves." data-en="All rights reserved.">Tous droits reserves.</span></p>
+      <p data-fr="Partenaire officiel Hogan Assessments" data-en="Official Hogan Assessments Partner">Partenaire officiel Hogan Assessments</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+let currentLang = 'fr';
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
+  });
+  document.getElementById('root-html').setAttribute('lang', lang);
+  document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  var searchInput = document.getElementById('searchInput');
+  if (searchInput) searchInput.placeholder = searchInput.getAttribute('data-' + lang + '-placeholder') || searchInput.placeholder;
+  document.querySelectorAll('.replay-input').forEach(function(input) {
+    var ph = input.getAttribute('data-' + lang + '-placeholder');
+    if (ph) input.placeholder = ph;
+  });
+}
+
+// Scroll animations
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Replay form
+var replaySubmit = document.getElementById('replaySubmit');
+if (replaySubmit) {
+  replaySubmit.addEventListener('click', function() {
+    var name = document.getElementById('replayName').value.trim();
+    var email = document.getElementById('replayEmail').value.trim();
+    var checked = document.querySelectorAll('.replay-checkbox:checked');
+    var confirmation = document.getElementById('replayConfirmation');
+
+    if (!name || !email) {
+      confirmation.style.color = '#e74c3c';
+      confirmation.textContent = currentLang === 'fr' ? 'Veuillez remplir votre nom et email.' : 'Please fill in your name and email.';
+      return;
+    }
+    if (checked.length === 0) {
+      confirmation.style.color = '#e74c3c';
+      confirmation.textContent = currentLang === 'fr' ? 'Veuillez selectionner au moins un replay.' : 'Please select at least one replay.';
+      return;
+    }
+
+    var selectedReplays = [];
+    checked.forEach(function(cb) { selectedReplays.push(cb.value); });
+
+    var subject = encodeURIComponent('Demande de replays Club Hogan');
+    var body = encodeURIComponent(
+      'Bonjour,\n\nJe souhaite recevoir les replays suivants :\n\n' +
+      selectedReplays.map(function(r) { return '- ' + r; }).join('\n') +
+      '\n\nNom : ' + name + '\nEmail : ' + email + '\n\nMerci !'
+    );
+    window.open('mailto:contact@authentictalent.fr?subject=' + subject + '&body=' + body, '_blank');
+
+    confirmation.style.color = '#C9D77A';
+    confirmation.textContent = currentLang === 'fr' ? 'Votre demande a ete preparee ! Envoyez l\'email qui s\'est ouvert.' : 'Your request has been prepared! Send the email that opened.';
+    checked.forEach(function(cb) { cb.checked = false; });
+  });
+}
+
+// ===== SMART SEARCH SYSTEM =====
+var docDatabase = [
+  { title: 'Summary', desc: 'Synthese des trois inventaires Hogan', url: 'docs/Summary-French.pdf', keywords: 'summary synthese inventaire hpi hds mvpi resume global profil' },
+  { title: 'Coaching', desc: 'Plan de developpement et conscience de soi', url: 'docs/Coaching-French.pdf', keywords: 'coaching developpement plan action conscience accompagnement debrief feedback' },
+  { title: 'Career', desc: 'Orientation et developpement de carriere', url: 'docs/Career-French.pdf', keywords: 'career carriere orientation evolution professionnel emploi' },
+  { title: 'Challenge', desc: 'Identification des defis de leadership', url: 'docs/Challenge-French.pdf', keywords: 'challenge defi leadership management risque performance' },
+  { title: 'Potential', desc: 'Evaluation du potentiel de leadership', url: 'docs/Potential-French.pdf', keywords: 'potential potentiel leadership evaluation competence' },
+  { title: 'High Potential', desc: 'Identification des hauts potentiels', url: 'docs/High%20Potential-French.pdf', keywords: 'high potential haut potentiel talent identification succession' },
+  { title: 'Leader Focus', desc: 'Rapport de leadership approfondi', url: 'docs/Leader_Focus-French.pdf', keywords: 'leader focus leadership approfondi management direction' },
+  { title: 'Insight HPI', desc: 'Inventaire de personnalite Hogan', url: 'docs/Insight_HPI-French.pdf', keywords: 'hpi personnalite personality bright side trait comportement force' },
+  { title: 'Insight HDS', desc: 'Inventaire des risques de deraillement', url: 'docs/Insight_HDS-French.pdf', keywords: 'hds deraillement dark side risque stress pression comportement' },
+  { title: 'Insight MVPI', desc: 'Inventaire des valeurs et motivations', url: 'docs/Insight_MVPI-French.pdf', keywords: 'mvpi valeur motivation interet culture preference moteur' },
+  { title: 'Judgment', desc: 'Evaluation du jugement et prise de decision', url: 'docs/Judgment-French.pdf', keywords: 'judgment jugement decision raisonnement intelligence cognitive' },
+  { title: 'EQ', desc: 'Intelligence emotionnelle', url: 'docs/EQ-French.pdf', keywords: 'eq intelligence emotionnelle emotion empathie relation' },
+  { title: 'Values', desc: 'Rapport approfondi des valeurs', url: 'docs/Values-French.pdf', keywords: 'values valeur approfondi motivation culture engagement' },
+  { title: 'HBRI', desc: 'Hogan Business Reasoning Inventory', url: 'docs/HBRI-English_US.pdf', keywords: 'hbri reasoning raisonnement business strategique tactique' },
+  { title: 'Team Report', desc: 'Rapport d\'equipe Hogan', url: 'docs/French%20Team%20Report%20Sample.pdf', keywords: 'team equipe collectif groupe dynamique cohesion' },
+  { title: 'Rapport 360', desc: 'Evaluation 360 degres', url: 'docs/Rapport%20360-FR.pdf', keywords: '360 evaluation feedback multi source collegue manager' },
+  { title: 'Configure', desc: 'Brochure de configuration Hogan', url: 'docs/Hogan_Brochure_Configure_A4_20210408.pdf', keywords: 'configure configuration brochure assessment selection recrutement' },
+  { title: 'Report Guide 2026', desc: 'Guide complet des rapports Hogan', url: 'docs/ATC%20-%20Hogan%20Report%20Guide%20-%202026.pptx', keywords: 'guide rapport report complet tous type explication' },
+  { title: 'Guide Halo Lite', desc: 'Guide de la plateforme Halo', url: 'docs/Guide%20Halo%20Lite%20%E2%80%94%20Authentic%20Talent.pdf', keywords: 'halo plateforme guide tutoriel connexion generer rapport utilisation' }
+];
+
+function searchQuery(query) {
+  var searchInput = document.getElementById('searchInput');
+  searchInput.value = query;
+  performSmartSearch(query);
+}
+
+function performSmartSearch(query) {
+  var q = query.toLowerCase().trim();
+  var resultsContainer = document.getElementById('searchResults');
+  var resultsGrid = document.getElementById('resultsGrid');
+  var noResults = document.getElementById('noResults');
+  var suggestionsEl = document.getElementById('faqSuggestions');
+  var faqGrid = document.getElementById('faqGrid');
+  var resultsTitle = document.getElementById('resultsTitle');
+
+  if (!q || q.length < 2) {
+    resultsContainer.style.display = 'none';
+    suggestionsEl.style.display = '';
+    faqGrid.style.display = '';
+    // Also show all FAQ items
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+      item.style.display = '';
+    });
+    return;
+  }
+
+  // Split query into words
+  var words = q.split(/\s+/).filter(function(w) { return w.length > 1; });
+
+  // Search documents
+  var results = [];
+  docDatabase.forEach(function(doc) {
+    var searchText = (doc.title + ' ' + doc.desc + ' ' + doc.keywords).toLowerCase();
+    var score = 0;
+    words.forEach(function(word) {
+      if (searchText.indexOf(word) !== -1) score++;
+    });
+    if (score > 0) results.push({ doc: doc, score: score });
+  });
+
+  results.sort(function(a, b) { return b.score - a.score; });
+
+  // Filter FAQ items
+  document.querySelectorAll('.faq-item').forEach(function(item) {
+    var text = (item.textContent + ' ' + (item.getAttribute('data-keywords') || '')).toLowerCase();
+    var match = words.some(function(word) { return text.indexOf(word) !== -1; });
+    item.style.display = match || q === '' ? '' : 'none';
+  });
+
+  // Show results
+  if (results.length > 0) {
+    resultsGrid.innerHTML = '';
+    results.slice(0, 6).forEach(function(r) {
+      var card = document.createElement('a');
+      card.className = 'result-card';
+      card.href = r.doc.url;
+      card.target = '_blank';
+      card.onclick = function(e) {
+        if (!isGateUnlocked()) {
+          e.preventDefault();
+          handleDocClick(r.doc.url);
+        }
+      };
+      card.innerHTML = '<div class="result-card-title"><span class="result-card-icon">&#128196;</span>' + r.doc.title + '</div><div class="result-card-desc">' + r.doc.desc + '</div>';
+      resultsGrid.appendChild(card);
+    });
+    resultsContainer.style.display = '';
+    noResults.style.display = 'none';
+    resultsTitle.textContent = (currentLang === 'fr' ? 'Documents associes' : 'Related documents') + ' (' + Math.min(results.length, 6) + ')';
+  } else {
+    resultsContainer.style.display = '';
+    resultsGrid.innerHTML = '';
+    noResults.style.display = '';
+    resultsTitle.textContent = currentLang === 'fr' ? 'Aucun resultat' : 'No results';
+  }
+
+  suggestionsEl.style.display = 'none';
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('faqSuggestions').style.display = '';
+  document.getElementById('faqGrid').style.display = '';
+  document.querySelectorAll('.faq-item').forEach(function(item) {
+    item.style.display = '';
+  });
+}
+
+var searchInput = document.getElementById('searchInput');
+if (searchInput) {
+  var searchTimeout;
+  searchInput.addEventListener('input', function() {
+    clearTimeout(searchTimeout);
+    var val = this.value;
+    searchTimeout = setTimeout(function() {
+      performSmartSearch(val);
+    }, 300);
+  });
+}
+
+// ===== EMAIL GATE SYSTEM =====
+var pendingDocUrl = null;
+
+function isGateUnlocked() {
+  return sessionStorage.getItem('docGateEmail') !== null;
+}
+
+function updateLockBadges() {
+  var locks = document.querySelectorAll('.doc-card-lock');
+  locks.forEach(function(lock) {
+    if (isGateUnlocked()) {
+      lock.innerHTML = '&#128275; ' + (currentLang === 'fr' ? 'Accessible' : 'Accessible');
+      lock.classList.add('unlocked');
+    } else {
+      lock.innerHTML = '&#128274; ' + (currentLang === 'fr' ? 'Email requis' : 'Email required');
+      lock.classList.remove('unlocked');
+    }
+  });
+}
+
+function handleDocClick(url) {
+  if (isGateUnlocked()) {
+    window.open(url, '_blank');
+  } else {
+    pendingDocUrl = url;
+    document.getElementById('emailGateOverlay').classList.add('active');
+    document.getElementById('emailGateModal').classList.add('active');
+    setTimeout(function() {
+      document.getElementById('gateEmailInput').focus();
+    }, 350);
+  }
+}
+
+function closeEmailGate() {
+  document.getElementById('emailGateOverlay').classList.remove('active');
+  document.getElementById('emailGateModal').classList.remove('active');
+  document.getElementById('gateError').textContent = '';
+  pendingDocUrl = null;
+}
+
+function submitEmailGate() {
+  var emailInput = document.getElementById('gateEmailInput');
+  var email = emailInput.value.trim();
+  var errorEl = document.getElementById('gateError');
+
+  if (!email) {
+    errorEl.textContent = currentLang === 'fr' ? 'Veuillez entrer votre adresse email.' : 'Please enter your email address.';
+    return;
+  }
+
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    errorEl.textContent = currentLang === 'fr' ? 'Adresse email invalide.' : 'Invalid email address.';
+    return;
+  }
+
+  sessionStorage.setItem('docGateEmail', email);
+
+  // Send email notification to Authentic Talent
+  var subject = encodeURIComponent('Acces Bibliotheque - Nouveau client');
+  var body = encodeURIComponent(
+    'Un client a demande l\'acces a la bibliotheque de documents.\n\n' +
+    'Email du client : ' + email + '\n' +
+    'Date : ' + new Date().toLocaleString('fr-FR') + '\n\n' +
+    'Ce message a ete genere automatiquement depuis le portail service client.'
+  );
+
+  // Create hidden iframe to send mailto silently
+  var mailtoLink = document.createElement('a');
+  mailtoLink.href = 'mailto:contact@authentictalent.fr?subject=' + subject + '&body=' + body;
+  mailtoLink.style.display = 'none';
+  document.body.appendChild(mailtoLink);
+  mailtoLink.click();
+  document.body.removeChild(mailtoLink);
+
+  closeEmailGate();
+  updateLockBadges();
+
+  if (pendingDocUrl) {
+    setTimeout(function() {
+      window.open(pendingDocUrl, '_blank');
+    }, 300);
+  }
+}
+
+// Enter key support for email gate
+var gateInput = document.getElementById('gateEmailInput');
+if (gateInput) {
+  gateInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') submitEmailGate();
+  });
+}
+
+// Initialize lock badges on load
+updateLockBadges();
+
+// ===== DOCUMENT FILTER =====
+function filterDocs(category) {
+  document.querySelectorAll('.doc-filter-btn').forEach(function(btn) {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+
+  document.querySelectorAll('.doc-card').forEach(function(card) {
+    if (category === 'all' || card.getAttribute('data-category') === category) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
